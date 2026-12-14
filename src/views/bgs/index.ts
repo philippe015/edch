@@ -118,6 +118,7 @@ export class BgsView implements View {
   private period: Period = "tick";
   /** Whether the refresh tour is unfolded (folded at each start). */
   private tourOpen = false;
+  private strategicTour = false;
   /** What the overview's clicked figure keeps in the systems table (undefined: every system). */
   private shownOnly?: BgsAlertKind | "controlled";
   /** What Spansh and EDSM told, kept between sessions (state/bgsHistory.ts). */
@@ -277,7 +278,7 @@ export class BgsView implements View {
     const period: Period = this.period === "tick" && !tick ? "day" : this.period;
     const since = period === "tick" ? tick! : new Date(Date.now() - PERIODS[period]).toISOString();
     const done = faction ? activityFor(activity.bgs.actions, faction, since) : [];
-    const tour = refreshTour(rows, position);
+    const tour = refreshTour(rows, position, 15, this.strategicTour);
     setBgsTourStops(tour.map((row) => row.system));
     const shareMode = settings.sync.shareMode;
 
@@ -706,7 +707,20 @@ export class BgsView implements View {
             )
           : null,
       ),
-      h("p.sub", null, t("bgs.refreshTourHelp")),
+      h(
+        "label.check",
+        null,
+        h("input", {
+          type: "checkbox",
+          checked: this.strategicTour,
+          onchange: (event: Event) => {
+            this.strategicTour = (event.target as HTMLInputElement).checked;
+            this.render();
+          },
+        }),
+        t("bgs.strategicTour"),
+      ),
+      h("p.sub", null, this.strategicTour ? t("bgs.strategicTourHelp") : t("bgs.refreshTourHelp")),
       tour.length ? h("p.sub", null, t("bgs.tourAutoCopyHelp")) : null,
       shareMode === "normal" ? null : callout("info", t("shareMode.invisible"), t("bgs.tourInvisibleMode")),
       tour.length

@@ -1731,6 +1731,8 @@
     "publicData": "Public",
     "refreshTour": "Tournée de rafraîchissement",
     "tourWaiting": "systèmes à mettre à jour",
+    "strategicTour": "Ordre stratégique",
+    "strategicTourHelp": "Combine priorité de patrouille et distance à vol d’oiseau. Ce n’est pas une route de sauts.",
     "refreshTourHelp": "Les systèmes aux données anciennes, du plus proche au plus loin : y sauter met cette page à jour avec ce que montre le jeu.",
     "tourAutoCopyHelp": "Clique sur un système pour commencer : en y arrivant, le suivant est copié, comme pour le tour des ingénieurs (Réglages › Jeu).",
     "tourNextCopied": "Tour de rafraîchissement : {{system}} copié",

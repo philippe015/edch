@@ -1729,6 +1729,8 @@
     "publicData": "Public",
     "refreshTour": "Refresh tour",
     "tourWaiting": "systems to refresh",
+    "strategicTour": "Strategic order",
+    "strategicTourHelp": "Balances patrol priority against straight-line distance. Not a ship route.",
     "refreshTourHelp": "The systems whose data is old, nearest first: jumping there updates this page with what the game shows.",
     "tourAutoCopyHelp": "Click a system to start: arriving there copies the next one, like the engineer tour (Settings › Game).",
     "tourNextCopied": "Refresh tour: {{system}} copied",

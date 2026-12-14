@@ -371,7 +371,12 @@ export function adviceFor(row: BgsSystemRow): string[] {
  * The refresh tour: systems whose data is old, nearest first from `from` then from each stop
  * (a simple nearest-neighbour order, not a ship route). Systems without coordinates come last.
  */
-export function refreshTour(rows: BgsSystemRow[], from?: Vec3, maxStops = 15): BgsSystemRow[] {
+export function refreshTour(
+  rows: BgsSystemRow[],
+  from?: Vec3,
+  maxStops = 15,
+  strategic = false,
+): BgsSystemRow[] {
   const stale = rows.filter((row) => row.alerts.includes("staleData"));
   const placed = stale.filter((row) => row.coords);
   const tour: BgsSystemRow[] = [];
@@ -379,7 +384,13 @@ export function refreshTour(rows: BgsSystemRow[], from?: Vec3, maxStops = 15): B
   while (placed.length && tour.length < maxStops) {
     const distanceTo = (row: BgsSystemRow) =>
       at ? Math.hypot(row.coords![0] - at[0], row.coords![1] - at[1], row.coords![2] - at[2]) : (row.distance ?? 0);
-    placed.sort((a, b) => distanceTo(a) - distanceTo(b));
+    // Prefer high priority per travel cost, without treating straight-line distance as a jump route.
+    const score = (row: BgsSystemRow) => (1 + row.priority) / (1 + distanceTo(row) / 20);
+    placed.sort((a, b) =>
+      strategic
+        ? score(b) - score(a) || distanceTo(a) - distanceTo(b) || a.system.localeCompare(b.system)
+        : distanceTo(a) - distanceTo(b),
+    );
     const next = placed.shift()!;
     tour.push(next);
     at = next.coords;

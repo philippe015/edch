@@ -1729,6 +1729,8 @@
     "publicData": "Öffentlich",
     "refreshTour": "Aktualisierungsrunde",
     "tourWaiting": "Systeme zu aktualisieren",
+    "strategicTour": "Strategische Reihenfolge",
+    "strategicTourHelp": "Wägt Patrouillenpriorität und Luftlinie ab. Keine Sprungroute.",
     "refreshTourHelp": "Systeme mit alten Daten, das nächste zuerst: ein Sprung dorthin aktualisiert diese Seite mit dem, was das Spiel zeigt.",
     "tourAutoCopyHelp": "Klicke auf ein System, um zu beginnen: Bei der Ankunft wird das nächste kopiert, wie bei der Ingenieurstour (Einstellungen › Spiel).",
     "tourNextCopied": "Aktualisierungstour: {{system}} kopiert",

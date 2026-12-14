@@ -1731,6 +1731,8 @@
     "publicData": "Público",
     "refreshTour": "Ronda de actualización",
     "tourWaiting": "sistemas por actualizar",
+    "strategicTour": "Orden estratégico",
+    "strategicTourHelp": "Combina prioridad de patrulla y distancia en línea recta. No es una ruta de saltos.",
     "refreshTourHelp": "Los sistemas con datos antiguos, el más cercano primero: saltar allí actualiza esta página con lo que muestra el juego.",
     "tourAutoCopyHelp": "Haz clic en un sistema para empezar: al llegar, se copia el siguiente, como en la ruta de ingenieros (Ajustes › Juego).",
     "tourNextCopied": "Ruta de actualización: {{system}} copiado",
