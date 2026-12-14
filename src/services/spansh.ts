@@ -361,6 +361,23 @@ export function decodeFactionSystem(raw: any): FactionSystem | null {
   };
 }
 
+/** Nearby populated systems, one bounded request initiated by the player. */
+export async function nearbyFactionSystems(origin: string, radius: number): Promise<(FactionSystem & { population: number })[]> {
+  const range = Math.max(1, Math.min(50, Math.round(radius)));
+  const data: any = await spanshPost("systems/search", {
+    filters: { distance: { min: "0", max: String(range) }, population: { min: "1" } },
+    sort: [{ distance: { direction: "asc" } }],
+    size: 100,
+    page: 0,
+    reference_system: origin,
+  });
+  const results: any[] = Array.isArray(data?.results) ? data.results : [];
+  return results.flatMap((raw) => {
+    const system = decodeFactionSystem(raw);
+    return system ? [{ ...system, population: num(raw.population) }] : [];
+  });
+}
+
 /** Every system where `faction` is present (nearest first), page by page. */
 export interface FactionSystems {
   systems: FactionSystem[];

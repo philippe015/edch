@@ -40,6 +40,7 @@ import { setBgsTourStops, startBgsTour } from "../../features/bgs/tourCopy.js";
 import { systemLink } from "../shared/links.js";
 import { factionField } from "../shared/factionField.js";
 import { objectivesCard } from "./objectives.js";
+import { ExpansionPanel } from "./expansion.js";
 import { bgsShared } from "../../state/bgsShared.js";
 import { STALE_DAY_CHOICES } from "../../state/bgsSettings.js";
 
@@ -118,6 +119,7 @@ export class BgsView implements View {
   private period: Period = "tick";
   /** Whether the refresh tour is unfolded (folded at each start). */
   private tourOpen = false;
+  private expansion = new ExpansionPanel();
   /** What the overview's clicked figure keeps in the systems table (undefined: every system). */
   private shownOnly?: BgsAlertKind | "controlled";
   /** What Spansh and EDSM told, kept between sessions (state/bgsHistory.ts). */
@@ -287,6 +289,7 @@ export class BgsView implements View {
       objectivesCard(this.ctx, () => this.render()),
       this.factionCard(faction, rows),
       faction ? this.alertsSummary(rows) : null,
+      faction ? this.expansion.render(rows, faction, () => this.render()) : null,
       faction ? this.tourCard(tour, shareMode) : null,
       faction ? this.activityCard(done, period, tick) : null,
       faction ? this.systemsCard(this.filtered(rows), tick) : null,
