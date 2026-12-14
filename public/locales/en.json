@@ -1746,6 +1746,8 @@
     "toDo": "What to do",
     "tourInvisibleMode": "Invisible mode: nothing at all is sent during this tour. Only this page is updated.",
     "trade": "Trade",
+    "objectiveTargetObserved": "Target observed; manager confirmation required",
+    "objectiveRemaining": "{{value}} influence points remaining",
     "trendHelp": "Average change per day over the last days, and the influence expected in {{days}} days if it goes on.",
     "yourActivity": "What you did",
     "update": "Update",

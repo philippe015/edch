@@ -1746,6 +1746,8 @@
     "toDo": "Was tun",
     "tourInvisibleMode": "Unsichtbar-Modus: während dieser Runde wird gar nichts gesendet. Nur diese Seite wird aktualisiert.",
     "trade": "Handel",
+    "objectiveTargetObserved": "Ziel beobachtet; Bestätigung durch Leitung erforderlich",
+    "objectiveRemaining": "Noch {{value}} Einflusspunkte",
     "trendHelp": "Durchschnittliche Änderung pro Tag in den letzten Tagen und der erwartete Einfluss in {{days}} Tagen, wenn es so weitergeht.",
     "yourActivity": "Was du getan hast",
     "update": "Aktualisieren",

@@ -1748,6 +1748,8 @@
     "toDo": "Que faire",
     "tourInvisibleMode": "Mode invisible : rien du tout n'est envoyé pendant cette tournée. Seule cette page est mise à jour.",
     "trade": "Commerce",
+    "objectiveTargetObserved": "Cible observée ; confirmation du responsable requise",
+    "objectiveRemaining": "{{value}} points d’influence restants",
     "trendHelp": "Variation moyenne par jour sur les derniers jours, et l'influence attendue dans {{days}} jours si ça continue.",
     "yourActivity": "Ce que tu as fait",
     "update": "Mettre à jour",

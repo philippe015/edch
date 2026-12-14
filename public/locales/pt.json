@@ -1759,6 +1759,8 @@
     "toDo": "O que fazer",
     "tourInvisibleMode": "Modo invisível: nada é enviado durante esta rota. Só esta página é atualizada.",
     "trade": "Comércio",
+    "objectiveTargetObserved": "Meta observada; exige confirmação do gerente",
+    "objectiveRemaining": "Faltam {{value}} pontos de influência",
     "trendHelp": "Variação média por dia nos últimos dias, e a influência esperada em {{days}} dias se continuar assim.",
     "yourActivity": "O que você fez",
     "update": "Atualizar",

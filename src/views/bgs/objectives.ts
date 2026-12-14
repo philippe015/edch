@@ -5,6 +5,7 @@
 // mark done and delete its objectives here (the bot checks their rank again on Discord).
 
 import { gameName, t } from "../../platform/i18n.js";
+import { influenceTargetRemaining } from "../../features/bgs/objectiveProgress.js";
 import { linkedServers, primaryServer, type LinkedServer } from "../../features/bgs/botSync.js";
 import {
   blankObjective,
@@ -152,6 +153,7 @@ function objectiveRow(
 ): HTMLElement {
   const now = o.done ? undefined : factionNow(o, systems);
   const late = !o.done && pastDeadline(o.deadline);
+  const remaining = influenceTargetRemaining(o, systems.get(o.system.toLowerCase()));
   return h(
     "li.objective",
     { class: [o.done ? "done" : "", o.kind].join(" ") },
@@ -174,6 +176,15 @@ function objectiveRow(
             debugSource("EDCN"),
           )
         : null,
+      remaining === undefined
+        ? null
+        : h(
+            "span.sub",
+            null,
+            remaining === 0
+              ? t("bgs.objectiveTargetObserved")
+              : t("bgs.objectiveRemaining", { value: remaining.toFixed(2) }),
+          ),
       o.priority === "high" && !o.done ? h("span.badge.objective-high", null, t("objectives.high")) : null,
       o.deadline ? h(late ? "span.bad" : "span.sub", null, t("objectives.deadlineShort", { date: o.deadline })) : null,
       o.done ? h("span.badge.objective-done", null, icon("check"), " ", t("objectives.doneBadge")) : null,
