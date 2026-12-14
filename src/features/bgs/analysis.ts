@@ -16,6 +16,7 @@ import type {
 import type { Vec3 } from "../../game/journal/state.js";
 import type { BgsHistory, KnownSystem, RemoteSource } from "../../state/bgsHistory.js";
 import type { BgsShared, SharedSystem } from "../../state/bgsShared.js";
+import { compareTick, type TickComparison } from "./tickComparison.js";
 
 /** What needs attention in a system. */
 export type BgsAlertKind =
@@ -73,6 +74,8 @@ export interface BgsSystemRow {
   trend?: number;
   /** Influence expected in FORECAST_DAYS days at that trend (percent). */
   forecast?: number;
+  /** Observed change across the last known tick, when a baseline exists. */
+  tickComparison?: TickComparison;
   /** When the shown data was observed, and by whom. */
   dataAt?: string;
   source: PrivateSource | RemoteSource;
@@ -241,6 +244,7 @@ export function factionRows(
   from?: Vec3,
   shared: BgsShared = {},
   staleDays = STALE_DAYS,
+  tick?: string,
 ): BgsSystemRow[] {
   if (!faction) return [];
   const visits = new Map(Object.values(observed).map((o) => [o.system.toLowerCase(), o]));
@@ -302,7 +306,9 @@ export function factionRows(
       staleDays,
     );
     if (!row) continue;
-    addForecast(row, samplesOf(visit, remote, squadron), faction, now);
+    const samples = samplesOf(visit, remote, squadron);
+    addForecast(row, samples, faction, now);
+    if (tick) row.tickComparison = compareTick(samples, faction, tick, now);
     rows.push(row);
   }
   return rows.sort(

@@ -1748,6 +1748,8 @@
     "toDo": "Qué hacer",
     "tourInvisibleMode": "Modo invisible: no se envía nada durante esta ronda. Solo se actualiza esta página.",
     "trade": "Comercio",
+    "tickComparison": "Desde el tick: {{value}} pts",
+    "tickComparisonHelp": "Diferencia observada, no impacto personal. Antes: {{before}}; después: {{after}}.",
     "trendHelp": "Variación media por día en los últimos días, y la influencia esperada en {{days}} días si sigue así.",
     "yourActivity": "Lo que hiciste",
     "update": "Actualizar",

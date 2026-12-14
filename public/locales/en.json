@@ -1746,6 +1746,8 @@
     "toDo": "What to do",
     "tourInvisibleMode": "Invisible mode: nothing at all is sent during this tour. Only this page is updated.",
     "trade": "Trade",
+    "tickComparison": "Since tick: {{value}} pts",
+    "tickComparisonHelp": "Observed difference, not personal impact. Before: {{before}}; after: {{after}}.",
     "trendHelp": "Average change per day over the last days, and the influence expected in {{days}} days if it goes on.",
     "yourActivity": "What you did",
     "update": "Update",

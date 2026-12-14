@@ -1746,6 +1746,8 @@
     "toDo": "Was tun",
     "tourInvisibleMode": "Unsichtbar-Modus: während dieser Runde wird gar nichts gesendet. Nur diese Seite wird aktualisiert.",
     "trade": "Handel",
+    "tickComparison": "Seit Tick: {{value}} Pkt.",
+    "tickComparisonHelp": "Beobachtete Differenz, kein persönlicher Einfluss. Vorher: {{before}}; nachher: {{after}}.",
     "trendHelp": "Durchschnittliche Änderung pro Tag in den letzten Tagen und der erwartete Einfluss in {{days}} Tagen, wenn es so weitergeht.",
     "yourActivity": "Was du getan hast",
     "update": "Aktualisieren",

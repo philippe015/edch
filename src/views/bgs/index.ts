@@ -209,6 +209,7 @@ export class BgsView implements View {
     if (fromEliteBgs.length) saveBgsHistory(this.known);
 
     const now = Date.now();
+    const tick = knownTick();
     const rows = factionRows(
       faction,
       this.known,
@@ -271,9 +272,9 @@ export class BgsView implements View {
       position,
       bgsShared(),
       settings.bgs.staleDays,
+      tick,
     );
     this.checkTick();
-    const tick = knownTick();
     const period: Period = this.period === "tick" && !tick ? "day" : this.period;
     const since = period === "tick" ? tick! : new Date(Date.now() - PERIODS[period]).toISOString();
     const done = faction ? activityFor(activity.bgs.actions, faction, since) : [];
@@ -599,7 +600,26 @@ export class BgsView implements View {
                           )
                         : null,
                     ),
-                    h("td", null, percent(row.influence), trend(row)),
+                    h(
+                      "td",
+                      null,
+                      percent(row.influence),
+                      trend(row),
+                      row.tickComparison
+                        ? h(
+                            "div.bgs-line.sub",
+                            {
+                              title: t("bgs.tickComparisonHelp", {
+                                before: relTime(row.tickComparison.beforeAt),
+                                after: relTime(row.tickComparison.afterAt),
+                              }),
+                            },
+                            t("bgs.tickComparison", {
+                              value: (row.tickComparison.delta > 0 ? "+" : "") + row.tickComparison.delta.toFixed(1),
+                            }),
+                          )
+                        : null,
+                    ),
                     h(
                       "td",
                       null,
